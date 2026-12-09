@@ -1,0 +1,1484 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-heading: "Cormorant Garamond", Georgia, serif;
+  --font-serif-editorial: "Newsreader", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-wall: #0E0D0C;
+  --color-surface: #161412;
+  --color-ivory: #EDE6D8;
+  --color-stone: #9A9286;
+  --color-gold: #B08D57;
+}
+
+:root {
+  color-scheme: dark;
+  --wall: #0E0D0C;
+  --surface: #161412;
+  --ivory: #EDE6D8;
+  --stone: #9A9286;
+  --gold: #B08D57;
+  --c1: #D4D7DD;
+  --c2: #B08D57;
+  --c3: #C5B9A5;
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background-color: var(--wall);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+#contact {
+  scroll-margin-top: 80px;
+}
+
+body {
+  background-color: var(--wall);
+  color: var(--ivory);
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(176, 141, 87, 0.28);
+  color: var(--ivory);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--wall);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 146, 134, 0.3);
+  border-radius: 2px;
+}
+
+/* Vibrant pigment scroll-linked colour wave flowing top-to-bottom */
+.flow,
+.flow-scrub {
+  background: linear-gradient(180deg,
+      var(--ivory) 0%,
+      var(--ivory) 34%,
+      var(--c1) 42%,
+      var(--c2) 49%,
+      var(--c3) 56%,
+      var(--stone) 64%,
+      var(--stone) 100%);
+  background-size: 100% 300%;
+  background-position: 0 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flow-scrub {
+  background-position: 0 calc((1 - var(--p, 0)) * 100%);
+}
+
+@supports (animation-timeline: view()) {
+  .flow {
+    animation: flowSweep linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 38%;
+  }
+
+  @keyframes flowSweep {
+    to {
+      background-position: 0 0%;
+    }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .flow {
+    background-position: 0 calc((1 - var(--p, 0)) * 100%);
+  }
+}
+
+/* Slide 1 luminance-adaptive contrast (.rtitle: ivory -> #0E0D0C when painting bright) */
+.rtitle {
+  position: relative;
+  --ivory: var(--nc, #ede6d8);
+}
+
+.rtitle::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side,
+      rgba(10, 8, 7, 0.55),
+      rgba(10, 8, 7, 0.25) 55%,
+      transparent 100%);
+  opacity: calc(1 - var(--m, 0));
+}
+
+.rtitle h1,
+.rtitle .hi,
+.rtitle .role {
+  color: var(--nc, #ede6d8);
+}
+
+.rtitle h1 {
+  font-size: clamp(2.65rem, 6.4vw, 6.65rem);
+  filter: drop-shadow(0 2px 30px var(--nsh, rgba(0, 0, 0, 0.55)));
+}
+
+.rtitle .hi,
+.rtitle .role {
+  opacity: 1;
+  text-shadow: 0 1px 18px var(--nsh, rgba(0, 0, 0, 0.45));
+}
+
+.rtitle[data-tone="dark"] h1,
+.rtitle[data-tone="dark"] .hi,
+.rtitle[data-tone="dark"] .role {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--nc, #000000);
+}
+
+.rtitle[data-tone="dark"] h1 {
+  filter: none;
+  text-shadow: 0 2px 30px var(--nsh, rgba(0, 0, 0, 0.55));
+}
+
+/* Gallery progressive-enhancement scroll reveals (CSS-only, visible with JS off) */
+html.js-reveal .reveal-line {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 900ms var(--ease-gallery) var(--reveal-delay, 0ms);
+}
+
+html.js-reveal .is-visible .reveal-line,
+html.js-reveal .reveal-line.is-visible {
+  transform: translateY(0);
+}
+
+html.js-reveal .reveal-painting {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 900ms var(--ease-gallery) var(--reveal-delay, 0ms),
+    transform 900ms var(--ease-gallery) var(--reveal-delay, 0ms);
+}
+
+html.js-reveal .is-visible .reveal-painting,
+html.js-reveal .reveal-painting.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js-reveal .reveal-label {
+  opacity: 0;
+  letter-spacing: 0.3em;
+  transition:
+    opacity 850ms var(--ease-gallery) var(--reveal-delay, 0ms),
+    letter-spacing 850ms var(--ease-gallery) var(--reveal-delay, 0ms);
+}
+
+html.js-reveal .is-visible .reveal-label,
+html.js-reveal .reveal-label.is-visible {
+  opacity: 1;
+  letter-spacing: 0.15em;
+}
+
+html.js-reveal .reveal-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 850ms var(--ease-gallery) var(--reveal-delay, 0ms),
+    transform 850ms var(--ease-gallery) var(--reveal-delay, 0ms);
+}
+
+html.js-reveal .is-visible .reveal-fade,
+html.js-reveal .reveal-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Horizontal pinned gallery wall with grayscale-to-colour gold sweep */
+.hwork {
+  position: relative;
+}
+
+.hstage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-top: calc(var(--nav-h, 64px) + 12px);
+  overflow: hidden;
+}
+
+.htrack {
+  display: flex;
+  align-items: flex-start;
+  gap: 6vw;
+  height: 100%;
+  padding: clamp(18px, 3vh, 34px) 3vw 0;
+  width: max-content;
+  will-change: transform;
+}
+
+.hintro {
+  flex: 0 0 min(30vw, 420px);
+  align-self: center;
+  margin-top: -4vh;
+}
+
+.hintro h2 {
+  font: 300 clamp(2.4rem, 4vw, 4rem)/1.05 "Cormorant Garamond", Georgia, serif;
+  margin: 0.5rem 0 0;
+}
+
+.hplate {
+  flex: 0 0 auto;
+}
+
+/* Shared 1920s Art Deco brass-gold frame ornaments across all picture frames */
+.deco-chrome {
+  color: rgba(212, 175, 99, 0.72);
+  transition: color 500ms var(--ease-gallery);
+}
+
+.deco-fillet {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(212, 175, 99, 0.24);
+  pointer-events: none;
+  transition: border-color 500ms var(--ease-gallery);
+}
+
+.hframe:hover .deco-chrome,
+.hframe:focus-visible .deco-chrome,
+.exhibit-frame:hover .deco-chrome,
+.group:hover .deco-chrome,
+.deco-frame:hover .deco-chrome {
+  color: rgba(244, 225, 176, 0.96);
+}
+
+.hframe:hover .deco-fillet,
+.hframe:focus-visible .deco-fillet,
+.exhibit-frame:hover .deco-fillet,
+.group:hover .deco-fillet,
+.deco-frame:hover .deco-fillet {
+  border-color: rgba(232, 203, 140, 0.48);
+}
+
+.hframe {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: min(66vw, calc((100svh - var(--nav-h, 64px) - 238px) * 1.5));
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  border: 1px solid rgba(212, 175, 99, 0.65);
+  padding: 18px;
+  border-radius: 1px;
+  background-color: var(--wall);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+  transition: border-color 500ms var(--ease-gallery);
+  --a: -7;
+  --b: 0;
+}
+
+.hframe:hover {
+  border-color: rgba(240, 216, 157, 0.92);
+}
+
+.hframe:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.hframe-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1px;
+  border: 1px solid rgba(212, 175, 99, 0.34);
+  background-color: var(--surface);
+}
+
+.hframe-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top,
+      rgba(14, 13, 12, 0.92) 0%,
+      rgba(14, 13, 12, 0.52) 28%,
+      transparent 55%);
+}
+
+.hart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 500ms var(--ease-gallery), scale 500ms var(--ease-gallery);
+}
+
+.hart-base {
+  filter: grayscale(1) contrast(1.05) brightness(0.85);
+}
+
+.hart-tint {
+  -webkit-mask-image: linear-gradient(90deg,
+      #000 calc(var(--a) * 1%),
+      transparent calc(var(--b) * 1%));
+  mask-image: linear-gradient(90deg,
+      #000 calc(var(--a) * 1%),
+      transparent calc(var(--b) * 1%));
+}
+
+/* Omnidirectional GPU-composited ink-bloom mask for Hero Almond Blossom */
+.almond-ink-tint {
+  transform: translateZ(0);
+  -webkit-mask-image:
+    radial-gradient(ellipse calc(var(--k0, 0.02) * 106%) calc(var(--k0, 0.02) * 102%) at 50% 50%, #000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k1, 0.02) * 52%) calc(var(--k1, 0.02) * 68%) at 30% 28%, #000 56%, rgba(0, 0, 0, 0.4) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k2, 0.02) * 64%) calc(var(--k2, 0.02) * 46%) at 72% 24%, #000 56%, rgba(0, 0, 0, 0.4) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k3, 0.02) * 60%) calc(var(--k3, 0.02) * 52%) at 24% 72%, #000 56%, rgba(0, 0, 0, 0.4) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k4, 0.02) * 48%) calc(var(--k4, 0.02) * 66%) at 76% 74%, #000 56%, rgba(0, 0, 0, 0.4) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k5, 0.02) * 42%) calc(var(--k5, 0.02) * 58%) at 50% 14%, #000 54%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k6, 0.02) * 56%) calc(var(--k6, 0.02) * 44%) at 48% 86%, #000 54%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k7, 0.02) * 52%) calc(var(--k7, 0.02) * 42%) at 12% 48%, #000 54%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k8, 0.02) * 52%) calc(var(--k8, 0.02) * 44%) at 88% 52%, #000 54%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k9, 0.02) * 48%) calc(var(--k9, 0.02) * 48%) at 10% 10%, #000 55%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k10, 0.02) * 48%) calc(var(--k10, 0.02) * 48%) at 90% 90%, #000 55%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse calc(var(--k0, 0.02) * 106%) calc(var(--k0, 0.02) * 102%) at 50% 50%, #000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k1, 0.02) * 52%) calc(var(--k1, 0.02) * 68%) at 30% 28%, #000 56%, rgba(0, 0, 0, 0.4) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k2, 0.02) * 64%) calc(var(--k2, 0.02) * 46%) at 72% 24%, #000 56%, rgba(0, 0, 0, 0.4) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k3, 0.02) * 60%) calc(var(--k3, 0.02) * 52%) at 24% 72%, #000 56%, rgba(0, 0, 0, 0.4) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k4, 0.02) * 48%) calc(var(--k4, 0.02) * 66%) at 76% 74%, #000 56%, rgba(0, 0, 0, 0.4) 82%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k5, 0.02) * 42%) calc(var(--k5, 0.02) * 58%) at 50% 14%, #000 54%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k6, 0.02) * 56%) calc(var(--k6, 0.02) * 44%) at 48% 86%, #000 54%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k7, 0.02) * 52%) calc(var(--k7, 0.02) * 42%) at 12% 48%, #000 54%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k8, 0.02) * 52%) calc(var(--k8, 0.02) * 44%) at 88% 52%, #000 54%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k9, 0.02) * 48%) calc(var(--k9, 0.02) * 48%) at 10% 10%, #000 55%, transparent 100%),
+    radial-gradient(ellipse calc(var(--k10, 0.02) * 48%) calc(var(--k10, 0.02) * 48%) at 90% 90%, #000 55%, transparent 100%);
+}
+
+.hframe:hover .hart {
+  scale: 1.02;
+}
+
+.hframe:hover .hart-tint {
+  filter: brightness(1.08);
+}
+
+.hplate-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3cqw;
+  z-index: 1;
+  padding-left: 4cqw;
+  padding-right: 4cqw;
+  font: 300 8.4cqw/1 "Cormorant Garamond", Georgia, serif;
+  background: linear-gradient(90deg,
+      #e7c67e calc(var(--a, -7) * 1%),
+      #f8e5b4 calc((var(--a, -7) + var(--b, 0)) * 0.5%),
+      var(--stone) calc(var(--b, 0) * 1%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+}
+
+.hvisit {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  padding: 6px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--gold);
+  background: rgba(14, 13, 12, 0.88);
+  opacity: 0;
+  font: 500 11px/1 "Inter", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition: opacity 400ms var(--ease-gallery);
+}
+
+.hframe:hover .hvisit,
+.hframe:focus-visible .hvisit {
+  opacity: 1;
+}
+
+.hplacard {
+  margin-top: 0.95rem;
+  max-width: min(66vw, calc((100svh - var(--nav-h, 64px) - 238px) * 1.5));
+}
+
+.hplacard h3 {
+  font: 400 1.75rem/1.1 "Cormorant Garamond", Georgia, serif;
+  color: var(--ivory);
+  margin: 0.3rem 0;
+}
+
+.hplacard .hstack,
+.hplacard .hdesc {
+  font: 400 clamp(1.24rem, 1.66vw, 1.54rem)/1.32 "Inter", sans-serif;
+  font-style: normal;
+  letter-spacing: -0.015em;
+  background: linear-gradient(90deg,
+      #e7c67e calc(var(--a, -7) * 1%),
+      #f8e5b4 calc((var(--a, -7) + var(--b, 0)) * 0.5%),
+      var(--stone) calc(var(--b, 0) * 1%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hplacard .hstack {
+  margin: 0 0 0.45rem;
+}
+
+.hplacard .hdesc {
+  margin: 0.28rem 0 0.48rem;
+}
+
+.hplacard .hcredit {
+  font: italic 400 0.84rem/1.3 "Cormorant Garamond", Georgia, serif;
+  color: var(--stone);
+  opacity: 0.85;
+  margin: 0;
+}
+
+.hplacard .hreason {
+  font-style: italic;
+  color: rgba(237, 230, 216, 0.72);
+}
+
+/* The gold sweep beam bounded strictly to the vertical extent of the frames */
+.hsweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+      transparent,
+      var(--gold) 12%,
+      var(--gold) 88%,
+      transparent);
+  box-shadow: 0 0 22px 4px rgba(176, 141, 87, 0.24);
+  will-change: transform, opacity;
+}
+
+.hprogress {
+  position: absolute;
+  left: 3vw;
+  right: 3vw;
+  bottom: 4vh;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font: 500 11px/1 "Inter", sans-serif;
+  letter-spacing: 0.16em;
+  color: var(--stone);
+}
+
+.hprogress .hline {
+  flex: 1;
+  height: 1px;
+  background: rgba(237, 230, 216, 0.15);
+}
+
+.hprogress i {
+  display: block;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@media (max-width: 767px),
+(prefers-reduced-motion: reduce) {
+  .hwork {
+    height: auto !important;
+  }
+
+  .hstage {
+    position: static;
+    height: auto;
+    padding: 10vh 0;
+    overflow: visible;
+  }
+
+  .htrack {
+    width: auto;
+    align-items: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    transform: none !important;
+    padding-bottom: 2rem;
+  }
+
+  .hintro {
+    flex: 0 0 76vw;
+  }
+
+  .hplate {
+    scroll-snap-align: center;
+  }
+
+  .hframe {
+    width: 84vw;
+  }
+
+  .hart-base,
+  .hsweep,
+  .hprogress {
+    display: none;
+  }
+
+  .hart-tint {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hplate-title,
+  .hplacard .hstack,
+  .hplacard .hdesc {
+    background: none;
+    color: #e7c67e;
+  }
+
+  .hplacard {
+    max-width: 84vw;
+  }
+
+  .hplacard .hstack,
+  .hplacard .hdesc {
+    font-size: 1.15rem;
+  }
+}
+
+/* Pinned Exhibit Stages (Achievements, Technical Stack, Contact) */
+.exhibit {
+  height: 360vh;
+  position: relative;
+}
+
+.exhibit-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.exhibit-plate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  will-change: transform, opacity;
+}
+
+.exhibit-frame {
+  display: block;
+  position: relative;
+  width: var(--w, min(86vw, 660px));
+  aspect-ratio: var(--ratio, 1.5);
+  container-type: inline-size;
+  border: 1px solid rgba(212, 175, 99, 0.65);
+  padding: 18px;
+  border-radius: 1px;
+  background-color: var(--wall);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.82);
+  transition: border-color 500ms var(--ease-gallery);
+}
+
+.exhibit-frame:hover,
+.group:hover .exhibit-frame {
+  border-color: rgba(240, 216, 157, 0.92);
+}
+
+.exhibit-frame-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1px;
+  border: 1px solid rgba(212, 175, 99, 0.34);
+  background-color: var(--surface);
+}
+
+@media (max-width: 639px) {
+
+  .hframe,
+  .exhibit-frame {
+    padding: 12px;
+  }
+
+  .deco-fillet {
+    inset: 4px;
+  }
+}
+
+.exhibit-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.plate-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14cqw 5cqw 4.5cqw;
+  background: linear-gradient(to top,
+      rgba(14, 13, 12, 0.94),
+      rgba(14, 13, 12, 0.45) 55%,
+      transparent);
+  pointer-events: none;
+}
+
+.plate-title {
+  display: block;
+  font: 300 9cqw/0.95 "Cormorant Garamond", Georgia, serif;
+}
+
+.exhibit-info {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(40vw, 640px);
+}
+
+.exhibit[data-side="left"] .exhibit-info {
+  right: 4vw;
+}
+
+.exhibit[data-side="right"] .exhibit-info {
+  left: 4vw;
+}
+
+.exhibit[data-side="center"] .exhibit-info {
+  left: 6vw;
+  right: 6vw;
+  width: auto;
+  top: auto;
+  bottom: 3.2vh;
+  transform: none;
+  text-align: center;
+}
+
+.exhibit-statement {
+  font: 300 clamp(2.4rem, 5.2vw, 6rem)/0.98 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.02em;
+  margin: 0 0 2rem;
+}
+
+.exhibit-statement--heroic {
+  font: 300 clamp(2.2rem, min(6.4vw, 10.5vh), 9.25rem)/0.95 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.02em;
+  margin: 0 auto 1.75rem;
+  max-width: 18ch;
+}
+
+[data-reveal] {
+  will-change: transform, opacity;
+}
+
+html.js-reveal .exhibit-plate,
+html.js-reveal .exhibit-info,
+html.js-reveal [data-reveal] {
+  opacity: 0;
+}
+
+html.js-reveal .exhibit-info {
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .exhibit-info {
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    top: auto;
+    bottom: 6vh;
+    transform: none;
+  }
+
+  .exhibit-statement,
+  .exhibit-statement--heroic {
+    font-size: clamp(1.9rem, 7.6vw, 2.9rem);
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flow,
+  .flow-scrub {
+    background: none;
+    color: var(--ivory);
+    animation: none;
+  }
+
+  html.js-reveal .reveal-line,
+  html.js-reveal .reveal-painting,
+  html.js-reveal .reveal-label,
+  html.js-reveal .reveal-fade,
+  html.js-reveal .exhibit-plate,
+  html.js-reveal .exhibit-info,
+  html.js-reveal [data-reveal] {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    letter-spacing: normal !important;
+  }
+
+  .exhibit {
+    height: auto;
+    padding: 5rem 0;
+  }
+
+  .exhibit-stage {
+    position: static;
+    height: auto;
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .exhibit[data-side="right"] .exhibit-stage {
+    flex-direction: row-reverse;
+  }
+
+  .exhibit[data-side="center"] .exhibit-stage {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .exhibit-plate,
+  .exhibit-info {
+    position: static;
+    transform: none !important;
+  }
+
+  .exhibit-frame {
+    width: min(82vw, 460px);
+  }
+}
+
+/* =====================================================================
+ * Hero Exhibition Pass (.passdrop / .passscroll / .pass / .card)
+ * ===================================================================== */
+.passdrop {
+  position: absolute;
+  top: 0;
+  z-index: 45;
+  right: clamp(20px, 4vw, 72px);
+}
+
+.passscroll {
+  will-change: transform;
+}
+
+.passdrop .pass {
+  width: min(312px, 24vw);
+  transform-origin: 78% 42%;
+  will-change: transform, opacity;
+  transition: opacity 280ms ease-out;
+}
+
+.passdrop .pass-pendulum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% -110px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.passdrop .card-stage {
+  width: 100%;
+  perspective: 1200px;
+}
+
+.passdrop .pass-hint {
+  margin-top: 18px;
+  font: 500 10.5px/1 "Inter", sans-serif;
+  letter-spacing: 0.12em;
+  color: rgba(237, 230, 216, 0.72);
+  text-align: center;
+  pointer-events: none;
+}
+
+.passdrop .strap {
+  position: relative;
+  z-index: 5;
+  height: 21vh;
+  min-height: 128px;
+  max-height: 196px;
+  width: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  perspective: 520px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Wide tailored grosgrain silk ribbon strap with soft fade cleanly under header */
+.passdrop .strap-weave {
+  position: absolute;
+  top: -240px;
+  bottom: 21px;
+  left: calc(50% - 64px);
+  width: 128px;
+  transform-origin: bottom center;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 78%, rgba(0, 0, 0, 0.5) 83%, #000 89%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 78%, rgba(0, 0, 0, 0.5) 83%, #000 89%);
+}
+
+.passdrop .strap-cord-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Extruded 3D brass webbing clamp, dome rivets, swivel barrel & realistic trigger clasp */
+.passdrop .strap-hardware-3d {
+  position: relative;
+  z-index: 4;
+  width: 48px;
+  height: 56px;
+  margin-bottom: -26px;
+  transform-origin: 50% 4px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.passdrop .strap-hardware-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.passdrop .strap-hardware-layer--face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.passdrop .card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5.6;
+  border-radius: 12px;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.passdrop .side {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  -webkit-clip-path: inset(0 round 12px);
+  clip-path: inset(0 round 12px);
+  isolation: isolate;
+  padding: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.passdrop .front {
+  transform: rotateY(0deg) translateZ(1px);
+  background: linear-gradient(160deg, #17171a 0%, #101012 48%, #09090b 100%);
+  border: 1px solid rgba(212, 175, 99, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 225, 176, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.92),
+    inset 1px 0 0 rgba(212, 175, 99, 0.08),
+    inset -1px 0 0 rgba(0, 0, 0, 0.72),
+    0 30px 68px -8px rgba(0, 0, 0, 0.9),
+    0 14px 30px -6px rgba(0, 0, 0, 0.78);
+}
+
+/* Tactile matte obsidian background with dead-center Art Deco sunburst facets */
+.passdrop .front-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(218, 181, 108, 0.026) 0deg 4deg,
+      transparent 4deg 12deg),
+    radial-gradient(120% 70% at 50% 10%, rgba(255, 255, 255, 0.035), transparent 58%),
+    radial-gradient(100% 60% at 50% 92%, rgba(176, 141, 87, 0.045), transparent 60%);
+}
+
+/* Physical die-cut lanyard slot punch on both front and back faces */
+.passdrop .pass-slot {
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  width: 34px;
+  height: 9px;
+  transform: translateX(-50%);
+  z-index: 5;
+  border-radius: 999px;
+  background: #060607;
+  border: 1px solid rgba(212, 175, 99, 0.28);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(244, 225, 176, 0.16);
+  pointer-events: none;
+}
+
+/* Symmetric continuous vertical flow inside perimeter Deco frame */
+.passdrop .pass-flow {
+  position: absolute;
+  top: 52px;
+  left: 28px;
+  right: 28px;
+  bottom: 30px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+/* Art Deco radiating sunburst & ASC medallion anchored at exact geometric center */
+.passdrop .front-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 82px;
+  height: 82px;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  opacity: 0.84;
+  pointer-events: none;
+}
+
+.passdrop .portrait {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 84%;
+  object-fit: cover;
+  object-position: 50% 0;
+  z-index: 1;
+}
+
+/* Fine bead-blasted matte PVC / anodized card micro-grain */
+.passdrop .grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .85 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Subtle top and bottom depth vignettes behind credential typography */
+.passdrop .front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+      rgba(4, 4, 5, 0.48) 0%,
+      transparent 34%,
+      transparent 64%,
+      rgba(4, 4, 5, 0.72) 100%);
+}
+
+.passdrop .toprow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 36px 0;
+  font: 500 8px/1 "Cinzel", "Inter", sans-serif;
+  letter-spacing: 0.22em;
+  color: rgba(232, 203, 140, 0.72);
+}
+
+.passdrop .who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.passdrop .pass-meta {
+  display: block;
+  margin-bottom: 0.48rem;
+  font: 600 7.5px/1 "Inter", sans-serif;
+  letter-spacing: 0.28em;
+  color: rgba(218, 181, 108, 0.92);
+}
+
+.passdrop .who strong {
+  display: block;
+  font: 500 clamp(1.02rem, 1.3vw, 1.22rem)/1.12 "Cinzel", "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.03em;
+  color: #f5ebd4;
+}
+
+.passdrop .who em {
+  display: block;
+  margin-top: 0.55rem;
+  font: 500 0.58rem/1.2 "Inter", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(232, 203, 140, 0.84);
+}
+
+.passdrop .pass-affiliation {
+  display: block;
+  margin-top: 0.22rem;
+  font: italic 400 clamp(0.82rem, 0.94vw, 0.92rem)/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.015em;
+  color: rgba(237, 230, 216, 0.66);
+}
+
+.passdrop .pass-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.passdrop .pass-find-label {
+  display: block;
+  margin-bottom: 0.26rem;
+  font: 600 7.5px/1 "Inter", sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(218, 181, 108, 0.88);
+}
+
+.passdrop .pass-email {
+  display: inline-block;
+  font: 450 clamp(0.67rem, 0.78vw, 0.76rem)/1.25 "Inter", sans-serif;
+  letter-spacing: 0.01em;
+  color: #f4ebd8;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  overflow-wrap: anywhere;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.passdrop .pass-email:hover {
+  color: #f4dc9e;
+  border-bottom-color: rgba(218, 181, 108, 0.75);
+}
+
+.passdrop .pass-location {
+  display: block;
+  margin-top: 0.36rem;
+  font: 450 clamp(0.62rem, 0.72vw, 0.7rem)/1.2 "Inter", sans-serif;
+  letter-spacing: 0.06em;
+  color: rgba(237, 230, 216, 0.58);
+}
+
+/* Cursor-reactive chamfered bevel highlight along card edges */
+.passdrop .rim-glint {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 12px;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0.22;
+  transition: opacity 260ms ease-out;
+  background: radial-gradient(200px circle at var(--mx, 28%) var(--my, 16%),
+      rgba(248, 229, 180, 0.82),
+      rgba(212, 175, 99, 0.28) 48%,
+      transparent 76%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Cursor-tracked soft studio reflection across matte black surface */
+.passdrop .specular {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.16;
+  transition: opacity 280ms ease-out;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(290px circle at var(--mx, 30%) var(--my, 22%),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(237, 230, 216, 0.07) 36%,
+      rgba(255, 255, 255, 0.02) 58%,
+      transparent 78%),
+    linear-gradient(calc(118deg + var(--ang, 0) * 0.18deg),
+      transparent 10%,
+      rgba(255, 255, 255, 0.025) 36%,
+      rgba(255, 255, 255, 0.065) 50%,
+      rgba(255, 255, 255, 0.02) 64%,
+      transparent 90%);
+}
+
+/* Iridescent holographic foil reflection that follows the cursor on matte black */
+.passdrop .holo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease-out;
+  mix-blend-mode: screen;
+  background: conic-gradient(from calc(var(--ang, 0) * 1deg) at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 110, 114, 0.72),
+      rgba(255, 216, 118, 0.7),
+      rgba(116, 238, 198, 0.7),
+      rgba(118, 178, 255, 0.72),
+      rgba(204, 120, 255, 0.72),
+      rgba(255, 110, 114, 0.72));
+  -webkit-mask-image: radial-gradient(270px circle at var(--mx, 50%) var(--my, 50%),
+      #000,
+      transparent 70%);
+  mask-image: radial-gradient(270px circle at var(--mx, 50%) var(--my, 50%),
+      #000,
+      transparent 70%);
+}
+
+.passdrop .pass:hover .rim-glint,
+.passdrop .pass[data-hovered="true"] .rim-glint,
+.passdrop .pass:hover .specular,
+.passdrop .pass[data-hovered="true"] .specular {
+  opacity: 1;
+}
+
+.passdrop .pass:hover .holo,
+.passdrop .pass[data-hovered="true"] .holo {
+  opacity: 0.22;
+}
+
+.passdrop .back .rim-glint {
+  background: radial-gradient(200px circle at var(--bmx, 50%) var(--my, 20%),
+      rgba(248, 229, 180, 0.82),
+      rgba(212, 175, 99, 0.28) 48%,
+      transparent 76%);
+}
+
+.passdrop .back .specular {
+  background:
+    radial-gradient(290px circle at var(--bmx, 50%) var(--my, 22%),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(237, 230, 216, 0.07) 36%,
+      rgba(255, 255, 255, 0.02) 58%,
+      transparent 78%),
+    linear-gradient(calc(118deg - var(--ang, 0) * 0.18deg),
+      transparent 10%,
+      rgba(255, 255, 255, 0.025) 36%,
+      rgba(255, 255, 255, 0.065) 50%,
+      rgba(255, 255, 255, 0.02) 64%,
+      transparent 90%);
+}
+
+.passdrop .back .holo {
+  background: conic-gradient(from calc(var(--ang, 0) * -1deg) at var(--bmx, 50%) var(--my, 50%),
+      rgba(255, 110, 114, 0.72),
+      rgba(255, 216, 118, 0.7),
+      rgba(116, 238, 198, 0.7),
+      rgba(118, 178, 255, 0.72),
+      rgba(204, 120, 255, 0.72),
+      rgba(255, 110, 114, 0.72));
+  -webkit-mask-image: radial-gradient(270px circle at var(--bmx, 50%) var(--my, 50%),
+      #000,
+      transparent 70%);
+  mask-image: radial-gradient(270px circle at var(--bmx, 50%) var(--my, 50%),
+      #000,
+      transparent 70%);
+}
+
+/* Matching Art Deco matte obsidian back featuring all exhibited paintings */
+.passdrop .back {
+  transform: rotateY(180deg) translateZ(1px);
+  background: linear-gradient(160deg, #17171a 0%, #101012 48%, #09090b 100%);
+  color: #f3ede2;
+  border: 1px solid rgba(212, 175, 99, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 225, 176, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.92),
+    inset 1px 0 0 rgba(212, 175, 99, 0.08),
+    inset -1px 0 0 rgba(0, 0, 0, 0.72),
+    0 30px 68px -8px rgba(0, 0, 0, 0.9),
+    0 14px 30px -6px rgba(0, 0, 0, 0.78);
+}
+
+.passdrop .back-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 122px;
+  height: 122px;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.passdrop .pass-flow--back {
+  top: 52px;
+  bottom: 26px;
+}
+
+.passdrop .pass-paintings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.24rem, 0.42vw, 0.44rem);
+}
+
+.passdrop .pass-paintings li {
+  font: italic 400 clamp(0.64rem, 0.78vw, 0.79rem)/1.22 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.015em;
+  color: rgba(244, 235, 216, 0.88);
+  white-space: nowrap;
+}
+
+.passdrop .pass-back-colophon {
+  display: block;
+  font: 600 7px/1 "Inter", sans-serif;
+  letter-spacing: 0.26em;
+  color: rgba(218, 181, 108, 0.82);
+}
+
+@media (max-width: 767px) {
+  .passdrop {
+    right: 4vw;
+  }
+
+  .passdrop .pass {
+    width: 150px;
+  }
+
+  .passdrop .strap {
+    height: 14vh;
+    min-height: 64px;
+    width: 88px;
+  }
+
+  .passdrop .strap-weave {
+    width: 88px;
+    left: calc(50% - 44px);
+    bottom: 14px;
+  }
+
+  .passdrop .strap-hardware-3d {
+    width: 34px;
+    height: 40px;
+    margin-bottom: -18px;
+  }
+
+  .passdrop .pass-slot {
+    top: 9px;
+    width: 24px;
+    height: 6px;
+  }
+
+  .passdrop .pass-flow {
+    top: 32px;
+    left: 16px;
+    right: 16px;
+    bottom: 19px;
+  }
+
+  .passdrop .front-emblem {
+    top: 50%;
+    width: 48px;
+    height: 48px;
+  }
+
+  .passdrop .toprow {
+    padding: 15px 21px 0;
+    font-size: 6px;
+  }
+
+  .passdrop .pass-meta {
+    font-size: 5.5px;
+    margin-bottom: 0.2rem;
+  }
+
+  .passdrop .who strong {
+    font-size: 0.72rem;
+  }
+
+  .passdrop .who em {
+    font-size: 0.4rem;
+    margin-top: 0.28rem;
+    letter-spacing: 0.16em;
+  }
+
+  .passdrop .pass-affiliation {
+    font-size: 0.54rem;
+    margin-top: 0.1rem;
+  }
+
+  .passdrop .pass-find-label {
+    font-size: 5.5px;
+    margin-bottom: 0.14rem;
+  }
+
+  .passdrop .pass-email {
+    font-size: 0.48rem;
+  }
+
+  .passdrop .pass-location {
+    font-size: 0.46rem;
+    margin-top: 0.18rem;
+  }
+
+  .passdrop .back-emblem {
+    width: 68px;
+    height: 68px;
+  }
+
+  .passdrop .pass-paintings {
+    gap: 1.5px;
+  }
+
+  .passdrop .pass-paintings li {
+    font-size: 0.44rem;
+    line-height: 1.15;
+  }
+
+  .passdrop .pass-back-colophon {
+    font-size: 5px;
+  }
+
+  .passdrop .holo,
+  .passdrop .specular {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.mobile-pass-pill {
+  display: none;
+}
+
+.pass-mobile-stage {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: min(296px, 80vw);
+  perspective: 1200px;
+  z-index: 1;
+}
+
+.pass-mobile-stage .pass-flow {
+  top: 50px;
+  left: 24px;
+  right: 24px;
+  bottom: 26px;
+}
+
+.pass-mobile-stage .front-emblem {
+  width: 76px;
+  height: 76px;
+}
+
+.pass-mobile-stage .toprow {
+  padding: 23px 32px 0;
+  font-size: 7.5px;
+}
+
+.pass-mobile-stage .who strong {
+  font-size: 1.08rem;
+}
+
+.pass-mobile-stage .who em {
+  font-size: 0.54rem;
+}
+
+.pass-mobile-stage .pass-paintings li {
+  font-size: 0.68rem;
+}
+
+@media (max-width: 479px) {
+  .passdrop:not(.pass-mobile-stage) {
+    display: none;
+  }
+
+  .mobile-pass-pill {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passdrop .mesh i {
+    animation: none;
+  }
+}
