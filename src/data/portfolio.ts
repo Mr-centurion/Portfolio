@@ -130,14 +130,14 @@ export const PROJECTS: ProjectItem[] = [
       'Because edge cases can still slip past both checks, Claire is scoped as a conversational prototype rather than a medical or emergency tool.',
     ],
     artwork: {
-      src: assetUrl('/images/luncheon-boating-party.webp'),
-      alt: 'Luncheon of the Boating Party painting by Pierre-Auguste Renoir, 1881, depicting friends gathered in candid conversation beneath a striped riverside awning',
-      credit: 'Luncheon of the Boating Party, Pierre-Auguste Renoir, 1881',
+      src: assetUrl('/images/primavera.webp'),
+      alt: 'Primavera painting by Sandro Botticelli, c. 1477–82, depicting allegorical figures gathered in a flowering orange grove',
+      credit: 'Primavera, Sandro Botticelli, c. 1477–82',
       aspectRatio: '3 / 2',
       ratioNum: 1.5,
       isLandscape: true,
     },
-    reason: 'An unscripted gathering where voices overlap in warmth and care.',
+    reason: 'A quiet grove where unspoken thoughts find voice.',
     githubUrl: 'https://github.com/Mr-centurion/Claire',
   },
   {
