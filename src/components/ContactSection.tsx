@@ -96,7 +96,7 @@ export const ContactSection: React.FC = () => {
           <figure className="exhibit-plate">
             <div className="exhibit-frame">
               <ArtDecoFrameChrome />
-              <div className="exhibit-frame-media">
+              <div className="exhibit-frame-media" data-painting-surface>
                 <motion.div
                   style={prefersReducedMotion ? undefined : { scale: imageScale }}
                   className="absolute inset-0 origin-[49.6%_51%] will-change-transform"

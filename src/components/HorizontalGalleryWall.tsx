@@ -225,7 +225,7 @@ export const HorizontalGalleryWall: React.FC<HorizontalGalleryWallProps> = ({
 
           {items.map((item) => {
             const mediaContent = (
-              <div className="hframe-media">
+              <div className="hframe-media" data-painting-surface>
                 <img
                   className="hart hart-base"
                   src={item.artwork.src}

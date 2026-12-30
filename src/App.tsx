@@ -10,6 +10,7 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { AboutSkillsSection } from './components/AboutSkillsSection';
 import { ContactSection } from './components/ContactSection';
 import { GalleryTourRail } from './components/GalleryTourRail';
+import { ArtDecoCursor } from './components/ArtDecoCursor';
 
 const SECTION_ORDER = ['hero', 'work', 'about', 'skills', 'achievements', 'contact'] as const;
 
@@ -116,6 +117,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-wall text-ivory">
+        <ArtDecoCursor />
         <ColourFlowController />
 
         <a

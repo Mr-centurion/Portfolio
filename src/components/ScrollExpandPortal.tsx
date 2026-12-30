@@ -103,7 +103,10 @@ export const ScrollExpandPortal: React.FC<ScrollExpandPortalProps> = ({
             className="deco-frame relative min-w-[260px] min-h-[300px] border border-[#d4af63]/65 bg-wall p-[12px] sm:p-[18px] shadow-[0_20px_42px_-16px_rgba(0,0,0,0.82)] overflow-hidden"
           >
             <ArtDecoFrameChrome />
-            <div className="relative h-full w-full overflow-hidden rounded-[1px] border border-[#d4af63]/35 bg-surface">
+            <div
+              data-painting-surface
+              className="relative h-full w-full overflow-hidden rounded-[1px] border border-[#d4af63]/35 bg-surface"
+            >
               <motion.img
                 src={src}
                 alt={alt}
@@ -113,12 +116,12 @@ export const ScrollExpandPortal: React.FC<ScrollExpandPortalProps> = ({
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wall/90 via-wall/25 to-transparent"
+                className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-t from-wall/90 via-wall/25 to-transparent"
               />
 
               <motion.div
                 style={prefersReducedMotion ? undefined : { opacity: titleOpacity }}
-                className="absolute bottom-6 left-7 right-7"
+                className="absolute bottom-6 left-7 right-7 z-[5]"
               >
                 <div ref={titleWrapRef} className="drip-wrap drip-scrub">
                   <h2 className="flow-scrub font-serif-heading text-[48px] font-normal leading-[1.04]">

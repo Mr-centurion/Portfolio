@@ -469,7 +469,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 <div className="absolute inset-[9px] rounded-[211px] border border-[#d4af63]/32" />
                 <ArtDecoAxialKeystones />
               </div>
-              <div className="relative h-full w-full overflow-hidden rounded-[198px] border border-[#d4af63]/38 bg-surface">
+              <div
+                data-painting-surface
+                className="relative h-full w-full overflow-hidden rounded-[198px] border border-[#d4af63]/38 bg-surface"
+              >
                 <img
                   src={SECTION_ARTWORKS.opening.src}
                   alt={SECTION_ARTWORKS.opening.alt}
@@ -558,6 +561,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             <figure className="order-1 lg:order-2 lg:col-span-6 w-full max-w-[390px] sm:max-w-[420px] lg:max-w-[min(450px,54svh)] mx-auto lg:ml-auto lg:mr-0">
               <ClassicMuseumFrame>
                 <div
+                  data-painting-surface
                   style={{ aspectRatio: SITE_META.heroArtwork.aspectRatio }}
                   className="relative w-full overflow-hidden bg-surface"
                 >
@@ -629,6 +633,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             </div>
             <div
               ref={frameInnerRef}
+              data-painting-surface
               className="relative h-full w-full overflow-hidden border border-[#d4af63]/38 bg-surface"
             >
               {/* Static twilight fallback beneath WebGL canvas */}
@@ -782,6 +787,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             <figure className="order-1 lg:order-2 lg:col-span-6 w-full max-w-[min(260px,30svh)] sm:max-w-[360px] lg:max-w-[min(450px,54svh)] mx-auto lg:ml-auto lg:mr-0">
               <ClassicMuseumFrame>
                 <div
+                  data-painting-surface
                   style={{ aspectRatio: SITE_META.heroArtwork.aspectRatio }}
                   className="relative w-full overflow-hidden bg-surface"
                 >

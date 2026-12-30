@@ -62,7 +62,7 @@ export const AchievementsSection: React.FC = () => {
           <figure className="exhibit-plate">
             <div className="exhibit-frame">
               <ArtDecoFrameChrome />
-              <div className="exhibit-frame-media">
+              <div className="exhibit-frame-media" data-painting-surface>
                 <img src={heroArtwork.src} alt={heroArtwork.alt} loading="lazy" />
                 <div className="plate-scrim">
                   <span className="plate-title flow-scrub">Coding Record</span>
