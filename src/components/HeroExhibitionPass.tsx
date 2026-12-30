@@ -280,7 +280,7 @@ const EXHIBITED_PAINTINGS = [
   'Napoleon Crossing the Alps',
   'Oath of the Horatii',
   'The School of Athens',
-  'Primavera',
+  'Luncheon of the Boating Party',
   'Bell Rock Lighthouse',
   'Breezing Up (A Fair Wind)',
   'The Starry Night',

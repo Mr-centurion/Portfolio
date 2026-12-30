@@ -117,28 +117,28 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/Mr-centurion/philosopher-rag',
   },
   {
-    id: 'stackyn',
+    id: 'claire',
     catalogueNumber: 'PLATE III',
     year: '2026',
-    title: 'Stackyn',
+    title: 'Claire',
     statement:
-      'Generates structured full-stack application scaffolds and runnable service setups from natural-language requirements.',
-    stack: ['Python', 'FastAPI', 'Agentic Workflows', 'Docker'],
+      'A voice companion that speaks Hindi, Hinglish and English.',
+    stack: ['Python', 'Pipecat', 'WebRTC', 'React', 'TypeScript', 'Gemini', 'Sarvam AI'],
     highlights: [
-      'Translates natural-language product specifications into typed project structures and runnable backend/frontend boilerplates.',
-      'Enforces clean API boundary contracts and container-ready configurations so generated services boot reproducibly.',
-      'Modular generation stages validate directory layout and configuration consistency before emitting files.',
+      'Claire listens, replies aloud in Hindi, Hinglish, and English over WebRTC, and stops when you interrupt her; a safety check runs before every reply.',
+      'Testing showed keyword-based crisis screening missed all five indirect test phrases, so a second language-model check was added along with explicit timeout handling when that model is too slow.',
+      'Because edge cases can still slip past both checks, Claire is scoped as a conversational prototype rather than a medical or emergency tool.',
     ],
     artwork: {
-      src: assetUrl('/images/primavera.webp'),
-      alt: 'Primavera painting by Sandro Botticelli, c. 1477–82, depicting allegorical figures gathered in a flowering orange grove',
-      credit: 'Primavera, Sandro Botticelli, c. 1477–82',
+      src: assetUrl('/images/luncheon-boating-party.webp'),
+      alt: 'Luncheon of the Boating Party painting by Pierre-Auguste Renoir, 1881, depicting friends gathered in candid conversation beneath a striped riverside awning',
+      credit: 'Luncheon of the Boating Party, Pierre-Auguste Renoir, 1881',
       aspectRatio: '3 / 2',
       ratioNum: 1.5,
       isLandscape: true,
     },
-    reason: 'Spring: something growing from a few words.',
-    githubUrl: 'https://github.com/Mr-centurion/Stackyn-AI-Builder',
+    reason: 'An unscripted gathering where voices overlap in warmth and care.',
+    githubUrl: 'https://github.com/Mr-centurion/Claire',
   },
   {
     id: 'eduradar',
@@ -209,7 +209,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 export const ABOUT_CONTENT = {
   curatorLines: [
     'I am a final-year CS student at Bennett University building AI systems and the backend services behind them.',
-    'My current work includes Selene for MCP server security, Philosophy RAG, and Stackyn,',
+    'My current work includes Selene for MCP server security, Philosophy RAG, Claire, and EduRadar,',
     'while practising Data Structures and Algorithms daily on LeetCode.',
   ],
   note:
