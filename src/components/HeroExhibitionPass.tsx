@@ -60,7 +60,7 @@ const PassBackContent: React.FC = () => (
 
     <span className="toprow">
       <span>CATALOGUE</span>
-      <span>XII WORKS</span>
+      <span>XIII WORKS</span>
     </span>
 
     <span className="pass-flow pass-flow--back">
@@ -281,6 +281,7 @@ const EXHIBITED_PAINTINGS = [
   'Oath of the Horatii',
   'The School of Athens',
   'Primavera',
+  'Bell Rock Lighthouse',
   'Breezing Up (A Fair Wind)',
   'The Starry Night',
   'Venice, Madonna della Salute',

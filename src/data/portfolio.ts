@@ -140,6 +140,30 @@ export const PROJECTS: ProjectItem[] = [
     reason: 'Spring: something growing from a few words.',
     githubUrl: 'https://github.com/Mr-centurion/Stackyn-AI-Builder',
   },
+  {
+    id: 'eduradar',
+    catalogueNumber: 'PLATE IV',
+    year: '2026',
+    title: 'EduRadar',
+    statement:
+      'Turns a search phrase into a ranked list of people worth contacting.',
+    stack: ['Python', 'Apify', 'Gemini API'],
+    highlights: [
+      'Takes a search phrase such as "K12 B2B Sales", finds recent LinkedIn posts on that topic through Apify, and collects everyone who commented.',
+      'Removes duplicate commenters while keeping a full provenance trace from each person back to the original LinkedIn post they commented on.',
+      'Uses Gemini with a custom school-ecosystem outreach rubric to rank commenters—scoring profiles without headlines from their comment text (marked low-confidence)—and exports results as CSV or JSON.',
+    ],
+    artwork: {
+      src: assetUrl('/images/bell-rock-lighthouse.webp'),
+      alt: 'Bell Rock Lighthouse watercolour by J. M. W. Turner, 1819, depicting a luminous coastal beacon rising from dark North Sea waves beside a sailing vessel',
+      credit: 'Bell Rock Lighthouse, J. M. W. Turner, 1819',
+      aspectRatio: '3 / 2',
+      ratioNum: 1.5,
+      isLandscape: true,
+    },
+    reason: 'A coastal beacon isolating signals worth reaching in open waters.',
+    githubUrl: 'https://github.com/Mr-centurion/EduRadar',
+  },
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
