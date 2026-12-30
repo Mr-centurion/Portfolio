@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="8" fill="#0E0D0C" />
+  <path
+    d="M16 7 H8 V15 H7 V49 H8 V57 H16 V58 H48 V57 H56 V49 H57 V15 H56 V7 H48 V6 H16 Z"
+    stroke="#D4AF63"
+    stroke-opacity="0.85"
+    stroke-width="1.5"
+  />
+  <polygon
+    points="32,12 52,32 32,52 12,32"
+    stroke="#D4AF63"
+    stroke-opacity="0.48"
+    stroke-width="1.2"
+  />
+  <text
+    x="32"
+    y="32"
+    text-anchor="middle"
+    dominant-baseline="central"
+    fill="#F4E1B0"
+    font-size="15.5"
+    font-weight="600"
+    letter-spacing="1.4"
+    font-family="Georgia, serif"
+  >
+    ASC
+  </text>
+</svg>
